@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="text-align:center;">
+  <h2>Welcome, {{ session.get('user_name') }}!</h2>
+  <p style="margin:12px 0;max-width:800px;margin-left:auto;margin-right:auto;">
+    Here are the official reporting guidelines. Please make sure to follow them when filing any community violation.
+  </p>
+  <hr style="margin:12px 0;">
+
+  <h3>Report Guidelines</h3>
+  <ol style="text-align:left;max-width:700px;margin:0 auto;">
+    <li>Only verified residents may submit reports.</li>
+    <li>Provide complete and accurate information.</li>
+    <li>Attach supporting evidence when possible.</li>
+    <li>Do not file false or misleading reports.</li>
+    <li>Inspectors will review each report before forwarding it to the president.</li>
+    <li>Track your report’s status in the “View Reports” section.</li>
+  </ol>
+</div>
+{% endblock %}

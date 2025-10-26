@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="text-align:center">
+  <h2>Promoting Accountability and Order Within the Community</h2>
+  <p style="margin:12px 0;max-width:800px;margin-left:auto;margin-right:auto;">
+    Dalhia's Violation Report is an official online platform designed to uphold peace, discipline, and transparency within the subdivision.
+    It enables residents to securely report community violations such as vandalism, noise disturbances, or improper conduct — ensuring every
+    concern is properly documented and addressed.
+  </p>
+
+  <p style="max-width:800px;margin:auto;text-align:left;">
+    This system provides a structured and efficient way to maintain order by allowing:
+    <ul>
+      <li>Verified residents to submit violation reports anytime, anywhere.</li>
+      <li>Designated officers and the president to review, validate, and take appropriate action.</li>
+      <li>Clear tracking of each report’s status, from submission to resolution.</li>
+    </ul>
+  </p>
+
+  <button id="openGuidelines" class="btn-primary">Report Guidelines</button>
+</div>
+
+<!-- Guidelines modal -->
+<div id="guidelinesModal" style="display:none;position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9999;">
+  <div style="background:#fff;max-width:800px;margin:80px auto;padding:20px;border-radius:8px;position:relative;">
+    <button id="closeGuidelines" style="position:absolute;right:12px;top:12px;border:none;background:none;font-size:20px;cursor:pointer;">&times;</button>
+    <h3>Report Guidelines</h3>
+    <p>To maintain transparency, accuracy, and fairness in addressing community concerns, all residents are encouraged to report violations through the Dalhia's Violation Report System. Please follow the steps and reminders below when submitting a report.</p>
+
+    <h4>How to Submit a Violation Report</h4>
+    <ol>
+      <li>Log in to your verified resident account.</li>
+      <li>Navigate to the “Report Violation” page.</li>
+      <li>Complete the Violation Report Form by providing accurate details.</li>
+      <li>Review your entries carefully before submitting.</li>
+      <li>Click “Submit Report.”</li>
+    </ol>
+
+    <h4>Important Reminders</h4>
+    <ul>
+      <li>Reports cannot be edited after submission.</li>
+      <li>False or misleading reports may result in disciplinary action.</li>
+      <li>Each report will go through verification by the Inspector and final action by the HOA President.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  document.getElementById('openGuidelines')?.addEventListener('click', () => {
+    document.getElementById('guidelinesModal').style.display = 'block';
+  });
+  document.getElementById('closeGuidelines')?.addEventListener('click', () => {
+    document.getElementById('guidelinesModal').style.display = 'none';
+  });
+  window.addEventListener('click', e => {
+    if (e.target == document.getElementById('guidelinesModal')) {
+      document.getElementById('guidelinesModal').style.display = 'none';
+    }
+  });
+</script>
+{% endblock %}

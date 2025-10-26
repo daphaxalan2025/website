@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>All Reports</h2>
+  {% if reports and reports|length > 0 %}
+    <table>
+      <thead><tr>
+        <th>Complainant</th><th>Violator</th><th>Witness</th><th>Type</th><th>Location</th><th>Date & Time</th><th>Description</th><th>Evidence</th><th>Status</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        {% for r in reports %}
+          <tr>
+            <td>{{ r.complainant }}</td>
+            <td>{{ r.violator or '-' }}</td>
+            <td>{{ r.witness or '-' }}</td>
+            <td>{{ r.violation_type }}</td>
+            <td>{{ r.location }}</td>
+            <td>{{ r.date_time }}</td>
+            <td style="max-width:240px;white-space:pre-wrap">{{ r.description }}</td>
+            <td>{% if r.evidence_filename %}<a href="{{ url_for('uploaded_file', filename=r.evidence_filename) }}" target="_blank">View</a>{% else %}-{% endif %}</td>
+            <td><span class="status-badge {{ r.status }}">{{ r.status }}</span></td>
+            <td>
+              {% if session.get('user_role') in ['inspector','president'] %}
+                <a href="{{ url_for('update_report', report_id=r.id) }}">Edit</a>
+              {% endif %}
+              {% if session.get('user_role') == 'president' %}
+                <form method="POST" action="{{ url_for('delete_report', report_id=r.id) }}" style="display:inline;" onsubmit="return confirm('Delete this report?');">
+                  <button type="submit" style="background:none;border:none;color:#c00;cursor:pointer;">Delete</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No reports available.</p>
+  {% endif %}
+</div>
+{% endblock %}
